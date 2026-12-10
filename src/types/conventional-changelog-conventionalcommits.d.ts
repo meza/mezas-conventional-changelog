@@ -8,6 +8,9 @@ declare module 'conventional-changelog-conventionalcommits' {
 
   export interface ConventionalCommitsPresetConfig {
     types?: ReadonlyArray<ConventionalCommitType>;
+    compareUrlFormat?: string;
+    commitUrlFormat?: string;
+    issueUrlFormat?: string;
     [key: string]: unknown;
   }
 

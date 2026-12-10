@@ -22,7 +22,7 @@ afterEach(() => {
 
 describe('createPreset', () => {
   it('delegates to the upstream preset when custom types are provided', async () => {
-    const mockPreset = vi.fn().mockResolvedValue({ writer: {} });
+    const mockPreset = vi.fn().mockResolvedValue({ writer: { groupBy: 'type' } });
     const baseTypes = Object.freeze([{ type: 'feat', section: 'Features' }]);
 
     vi.doMock('conventional-changelog-conventionalcommits', () => ({
@@ -41,7 +41,7 @@ describe('createPreset', () => {
 
     expect(mockPreset).toHaveBeenCalledTimes(1);
     expect(mockPreset).toHaveBeenCalledWith(customConfig);
-    expect(preset.writer).toEqual({});
+    expect(preset.writer).toEqual({ groupBy: 'type', template: expect.any(Function) });
     expect(typeof preset.whatBump).toBe('function');
   });
 

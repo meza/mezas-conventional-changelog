@@ -24,7 +24,6 @@ export default defineConfig({
     coverage: {
       include: ['src/**/*.ts'],
       exclude: ['**/__mocks__/**.*', '**/*.d.ts', '**/*.test.ts'],
-      all: true,
       reportsDirectory: './reports/coverage/unit',
       reporter: coverageReporters,
       thresholds: {

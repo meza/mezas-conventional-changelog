@@ -6,6 +6,7 @@ import type {
 import conventionalCommitsPreset, {
   DEFAULT_COMMIT_TYPES as BASE_COMMIT_TYPES
 } from 'conventional-changelog-conventionalcommits';
+import { createReleaseTemplate } from './release-template';
 
 export type CommitType = ConventionalCommitType;
 
@@ -42,7 +43,9 @@ export default async function createPreset(config?: ConventionalCommitsPresetCon
     return baseResult;
   } satisfies ConventionalCommitsPreset['whatBump'];
 
-  return preset;
+  const template = await createReleaseTemplate(resolvedConfig);
+
+  return { ...preset, writer: { ...preset.writer, template } };
 }
 
 function resolveConfig(config?: ConventionalCommitsPresetConfig) {
